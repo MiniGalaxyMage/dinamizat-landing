@@ -1,0 +1,197 @@
+---
+const resenas = [
+  {
+    texto: "Dinamiza-T nos organizó la comunión de mi hija y fue INCREÍBLE. Los niños no pararon en toda la fiesta. ¡100% recomendable!",
+    autora: "María G.",
+    evento: "Comunión",
+    emoji: "🎀",
+    estrellas: 5,
+  },
+  {
+    texto: "La decoración de nuestra boda superó todas las expectativas. Profesionales, cercanos y con un gusto exquisito. ¡Gracias por hacer nuestro día tan especial!",
+    autora: "Laura y Javi",
+    evento: "Boda",
+    emoji: "💍",
+    estrellas: 5,
+  },
+  {
+    texto: "Contratamos la animación para un evento de empresa y fue un éxito total. El equipo rompe el hielo como nadie. ¡Repetiremos seguro!",
+    autora: "Carlos M.",
+    evento: "Evento empresa",
+    emoji: "🏆",
+    estrellas: 5,
+  },
+];
+---
+
+<section class="section section-alt" id="resenas">
+  <div class="container">
+    <p class="section-pre-title reveal">Lo que dicen nuestros clientes</p>
+    <h2 class="section-title reveal">Reseñas ⭐</h2>
+    <p class="section-subtitle reveal">La satisfacción de nuestros clientes es nuestra mayor recompensa</p>
+
+    <div class="resenas-grid">
+      {resenas.map((r, i) => (
+        <article
+          class="resena-card card reveal"
+          style={`animation-delay: ${i * 0.15}s;`}
+        >
+          <div class="resena-header">
+            <div class="resena-avatar">{r.emoji}</div>
+            <div>
+              <p class="resena-autora">{r.autora}</p>
+              <p class="resena-evento">{r.evento}</p>
+            </div>
+          </div>
+
+          <div class="resena-estrellas" aria-label={`${r.estrellas} estrellas`}>
+            {Array.from({ length: r.estrellas }).map(() => (
+              <span>⭐</span>
+            ))}
+          </div>
+
+          <blockquote class="resena-texto">
+            <span class="comillas" aria-hidden="true">"</span>
+            {r.texto}
+          </blockquote>
+        </article>
+      ))}
+    </div>
+
+    <div class="resenas-ig reveal">
+      <p>¿Quieres ver más reseñas? Visítanos en</p>
+      <a
+        href="https://www.instagram.com/dinamiza_t/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="resenas-ig-link"
+      >
+        @dinamiza_t en Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-alt {
+    background-color: #FEF0FA;
+  }
+
+  .section-pre-title {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-secondary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .resenas-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .resenas-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .resena-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .resena-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #7B2D8E, #E91E8C);
+  }
+
+  .resena-header {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .resena-avatar {
+    width: 3rem;
+    height: 3rem;
+    background: linear-gradient(135deg, rgba(123,45,142,0.1), rgba(233,30,140,0.1));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .resena-autora {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+    margin: 0;
+  }
+
+  .resena-evento {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .resena-estrellas {
+    margin-bottom: 0.875rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+  }
+
+  .resena-texto {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    position: relative;
+    padding-left: 0;
+  }
+
+  .comillas {
+    font-size: 3rem;
+    line-height: 0.5;
+    color: var(--color-secondary);
+    opacity: 0.3;
+    font-family: Georgia, serif;
+    vertical-align: bottom;
+    margin-right: 0.1em;
+  }
+
+  .resenas-ig {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .resenas-ig p {
+    margin: 0 0 0.5rem;
+  }
+
+  .resenas-ig-link {
+    color: var(--color-primary);
+    font-weight: 700;
+    text-decoration: none;
+    font-family: var(--font-heading);
+  }
+
+  .resenas-ig-link:hover {
+    color: var(--color-secondary);
+  }
+</style>

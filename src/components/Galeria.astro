@@ -1,0 +1,168 @@
+---
+const eventos = [
+  {
+    nombre: 'Nochevieja Di Caprio',
+    tipo: 'Decoración',
+    descripcion: 'Ambientación completa para la gran fiesta de fin de año en Puertollano.',
+    gradiente: 'linear-gradient(135deg, #7B2D8E, #E91E8C)',
+    emoji: '🥂',
+  },
+  {
+    nombre: 'Verano Los Juncos',
+    tipo: 'Animación',
+    descripcion: 'Temporada completa de animación en Sociedad Recreativa Los Juncos.',
+    gradiente: 'linear-gradient(135deg, #FF6B35, #F7C59F)',
+    emoji: '☀️',
+  },
+  {
+    nombre: 'Comuniones 2026',
+    tipo: 'Decoración + Animación',
+    descripcion: 'Packs personalizados para comuniones: deco, anima y mesa dulce todo en uno.',
+    gradiente: 'linear-gradient(135deg, #9C27B0, #CE93D8)',
+    emoji: '✨',
+  },
+  {
+    nombre: 'Cestas Regalo',
+    tipo: 'Mesa dulce',
+    descripcion: 'Cestas exclusivas con bombones, champagne, velas y globos para todas las ocasiones.',
+    gradiente: 'linear-gradient(135deg, #FFD700, #FFA500)',
+    emoji: '🎁',
+  },
+];
+---
+
+<section class="section section-dark" id="galeria">
+  <div class="container">
+    <p class="section-pre-title-dark reveal">Nuestro trabajo</p>
+    <h2 class="section-title section-title-light reveal">Eventos Destacados</h2>
+    <p class="section-subtitle section-subtitle-light reveal">Una muestra de la magia que creamos para nuestros clientes</p>
+
+    <div class="galeria-grid">
+      {eventos.map((e, i) => (
+        <article
+          class="galeria-card reveal"
+          style={`animation-delay: ${i * 0.12}s;`}
+        >
+          <div class="galeria-img" style={`background: ${e.gradiente};`} aria-label={e.nombre}>
+            <span class="galeria-emoji">{e.emoji}</span>
+            <span class="galeria-tipo">{e.tipo}</span>
+          </div>
+          <div class="galeria-info">
+            <h3 class="galeria-nombre">{e.nombre}</h3>
+            <p class="galeria-desc">{e.descripcion}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="galeria-cta reveal">
+      <a
+        href="https://www.instagram.com/dinamiza_t/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-gold"
+      >
+        Ver más en Instagram 📸
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-pre-title-dark {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  @media (min-width: 640px) {
+    .galeria-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .galeria-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .galeria-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .galeria-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  }
+
+  .galeria-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+  }
+
+  .galeria-emoji {
+    font-size: 3rem;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+  }
+
+  .galeria-tipo {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+    color: white;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+    letter-spacing: 0.03em;
+  }
+
+  .galeria-info {
+    padding: 1.25rem;
+  }
+
+  .galeria-nombre {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    color: white;
+    margin: 0 0 0.5rem;
+  }
+
+  .galeria-desc {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .galeria-cta {
+    text-align: center;
+  }
+</style>

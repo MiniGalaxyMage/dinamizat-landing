@@ -1,0 +1,140 @@
+---
+const servicios = [
+  {
+    emoji: '🎈',
+    titulo: 'Decoración Personalizada',
+    descripcion: 'Arcos de globos, centros de mesa, photocalls y ambientación temática completa para tu evento.',
+    color: '#7B2D8E',
+  },
+  {
+    emoji: '🍭',
+    titulo: 'Mesas Dulces y Glitter Bars',
+    descripcion: 'Candy bars y glitter bars diseñadas a medida. El toque dulce que tu fiesta necesita.',
+    color: '#E91E8C',
+  },
+  {
+    emoji: '🎭',
+    titulo: 'Animación Infantil',
+    descripcion: 'Pinta caras, juegos, manualidades y fiestas temáticas. Los peques no pararán de reír.',
+    color: '#9C27B0',
+  },
+  {
+    emoji: '🕺',
+    titulo: 'Animación Adultos',
+    descripcion: 'Coreografías, juegos dinámicos y actividades que rompen el hielo. Diversión sin edad.',
+    color: '#C0207A',
+  },
+  {
+    emoji: '🏊',
+    titulo: 'Socorrismo',
+    descripcion: 'Servicio profesional de socorrismo para piscinas y eventos de verano. Tu seguridad, primero.',
+    color: '#0277BD',
+  },
+];
+---
+
+<section class="section section-light" id="servicios">
+  <div class="container">
+    <p class="section-pre-title reveal">¿Qué hacemos?</p>
+    <h2 class="section-title reveal">Nuestros Servicios</h2>
+    <p class="section-subtitle reveal">Todo lo que necesitas para que tu celebración sea perfecta</p>
+
+    <div class="servicios-grid">
+      {servicios.map((s, i) => (
+        <article
+          class="servicio-card card reveal"
+          style={`--card-color: ${s.color}; animation-delay: ${i * 0.1}s;`}
+        >
+          <div class="servicio-icon-wrap">
+            <span class="servicio-icon">{s.emoji}</span>
+          </div>
+          <h3 class="servicio-titulo">{s.titulo}</h3>
+          <p class="servicio-desc">{s.descripcion}</p>
+          <div class="servicio-line"></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-pre-title {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-secondary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .servicios-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .servicios-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .servicio-card {
+    text-align: center;
+    border-top: 4px solid var(--card-color, #7B2D8E);
+    padding: 2rem 1.5rem;
+  }
+
+  .servicio-icon-wrap {
+    width: 4rem;
+    height: 4rem;
+    background: linear-gradient(135deg, rgba(123,45,142,0.1), rgba(233,30,140,0.1));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    transition: transform 0.3s;
+  }
+
+  .servicio-card:hover .servicio-icon-wrap {
+    transform: scale(1.1) rotate(-5deg);
+  }
+
+  .servicio-icon {
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  .servicio-titulo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-text-dark);
+    margin: 0 0 0.75rem;
+  }
+
+  .servicio-desc {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .servicio-line {
+    width: 2.5rem;
+    height: 3px;
+    background: var(--card-color, #7B2D8E);
+    border-radius: 9999px;
+    margin: 1rem auto 0;
+    opacity: 0.5;
+  }
+</style>
