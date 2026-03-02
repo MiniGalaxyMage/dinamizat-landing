@@ -1,0 +1,173 @@
+---
+const miembros = [
+  {
+    gradiente: 'linear-gradient(135deg, #7B2D8E, #E91E8C)',
+    emoji: '💫',
+    rol: 'Animación & Coreografía',
+  },
+  {
+    gradiente: 'linear-gradient(135deg, #E91E8C, #FF6B6B)',
+    emoji: '🎨',
+    rol: 'Decoración & Diseño',
+  },
+  {
+    gradiente: 'linear-gradient(135deg, #FFD700, #FFA500)',
+    emoji: '🍭',
+    rol: 'Mesas dulces & Glitter',
+  },
+];
+---
+
+<section class="section section-light" id="equipo">
+  <div class="container">
+    <p class="section-pre-title reveal">Conócenos</p>
+    <h2 class="section-title reveal">El equipazo detrás de la magia ✨</h2>
+    <p class="equipo-intro reveal">
+      Somos un equipo joven, creativo y apasionado por hacer de cada evento una experiencia única.
+      Nos encanta lo que hacemos y se nota.
+    </p>
+
+    <div class="equipo-grid">
+      {miembros.map((m, i) => (
+        <div class="equipo-card reveal" style={`animation-delay: ${i * 0.15}s;`}>
+          <div class="equipo-foto" style={`background: ${m.gradiente};`} aria-label="Miembro del equipo">
+            <span class="equipo-foto-emoji">{m.emoji}</span>
+          </div>
+          <p class="equipo-rol">{m.rol}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="equipo-valores reveal">
+      <div class="valor">
+        <span class="valor-icon">🎯</span>
+        <strong>Creatividad</strong>
+        <p>Cada evento es único y lo tratamos como tal.</p>
+      </div>
+      <div class="valor">
+        <span class="valor-icon">💬</span>
+        <strong>Cercanía</strong>
+        <p>Te acompañamos en todo el proceso, sin estrés.</p>
+      </div>
+      <div class="valor">
+        <span class="valor-icon">⭐</span>
+        <strong>Calidad</strong>
+        <p>Materiales premium y atención al detalle siempre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-pre-title {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-secondary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .equipo-intro {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .equipo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+
+  @media (max-width: 480px) {
+    .equipo-grid {
+      grid-template-columns: 1fr;
+      max-width: 240px;
+    }
+  }
+
+  .equipo-card {
+    text-align: center;
+  }
+
+  .equipo-foto {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 8px 25px rgba(123,45,142,0.2);
+    transition: transform 0.3s;
+  }
+
+  .equipo-card:hover .equipo-foto {
+    transform: scale(1.03);
+  }
+
+  .equipo-foto-emoji {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2));
+  }
+
+  .equipo-rol {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    margin: 0;
+  }
+
+  .equipo-valores {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 640px) {
+    .equipo-valores {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .valor {
+    text-align: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(123,45,142,0.05), rgba(233,30,140,0.05));
+    border-radius: 1rem;
+    border: 1px solid rgba(123,45,142,0.1);
+  }
+
+  .valor-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .valor strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.4rem;
+  }
+
+  .valor p {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+</style>

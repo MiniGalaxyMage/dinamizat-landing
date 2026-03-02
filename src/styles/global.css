@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #7B2D8E;
+  --color-secondary: #E91E8C;
+  --color-accent: #FFD700;
+  --color-bg-light: #FFF8FC;
+  --color-bg-dark: #2D1B3D;
+  --color-text-dark: #2D1B3D;
+  --color-text-light: #FFF8FC;
+  --color-text-muted: #7C6A8A;
+
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Nunito", sans-serif;
+}
+
+/* Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-dark);
+  background-color: var(--color-bg-light);
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Gradients */
+.gradient-main {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+
+/* Confetti pattern CSS-only */
+.confetti-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.confetti-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255,215,0,0.15) 2px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,215,0,0.1) 1.5px, transparent 1.5px);
+  background-size: 60px 60px, 40px 40px, 80px 80px;
+  background-position: 0 0, 20px 20px, 40px 10px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.confetti-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sparkle elements */
+.sparkle {
+  position: relative;
+}
+
+.sparkle::after {
+  content: '✦';
+  position: absolute;
+  color: var(--color-accent);
+  font-size: 0.6em;
+  top: -0.3em;
+  right: -0.6em;
+  animation: sparkle-spin 3s ease-in-out infinite;
+}
+
+@keyframes sparkle-spin {
+  0%, 100% { transform: rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: rotate(180deg) scale(1.3); opacity: 0.7; }
+}
+
+/* Floating animation for decorative elements */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.float-1 { animation: float 4s ease-in-out infinite; }
+.float-2 { animation: float 5s ease-in-out infinite 0.5s; }
+.float-3 { animation: float 3.5s ease-in-out infinite 1s; }
+
+/* Reveal animation - IntersectionObserver driven */
+.reveal {
+  transform: translateY(30px);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  opacity: 0.01;
+}
+
+.reveal.revealed {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Buttons */
+.btn-gold {
+  display: inline-block;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: var(--color-bg-dark);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+}
+
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  border: 2px solid white;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* Section headings */
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: var(--color-primary);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.section-title-light {
+  color: white;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 3rem;
+}
+
+.section-subtitle-light {
+  color: rgba(255,255,255,0.8);
+}
+
+/* Cards */
+.card {
+  background: white;
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  box-shadow: 0 4px 20px rgba(123, 45, 142, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(123, 45, 142, 0.15);
+}
+
+/* Section spacing */
+.section {
+  padding: 5rem 1.25rem;
+}
+
+.section-dark {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+}
+
+.section-light {
+  background-color: var(--color-bg-light);
+}
+
+.section-alt {
+  background-color: #FEF0FA;
+}
+
+.container {
+  max-width: 72rem;
+  margin: 0 auto;
+}

@@ -1,0 +1,194 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Aviso Legal — DINAMIZA-T"
+  description="Aviso legal de DINAMIZA-T. Información sobre el titular del sitio web y condiciones de uso."
+>
+  <header class="legal-header">
+    <div class="container">
+      <a href="/" class="legal-back">← Volver al inicio</a>
+      <h1 class="legal-title">Aviso Legal</h1>
+      <p class="legal-subtitle">Última actualización: {new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="container legal-content">
+
+      <section>
+        <h2>1. Datos identificativos del titular</h2>
+        <p>
+          En cumplimiento con el deber de información recogido en la Ley 34/2002 de Servicios de la Sociedad
+          de la Información y del Comercio Electrónico (LSSI-CE), se facilitan los siguientes datos:
+        </p>
+        <p>
+          <strong>Nombre comercial:</strong> DINAMIZA-T<br />
+          <strong>Actividad:</strong> Eventos, animación y decoración personalizada<br />
+          <strong>Ubicación:</strong> Puertollano, Ciudad Real, España<br />
+          <strong>Instagram:</strong> @dinamiza_t
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Objeto</h2>
+        <p>
+          El presente aviso legal regula el uso del sitio web de DINAMIZA-T, del que es titular la empresa
+          mencionada anteriormente. El acceso y uso de este sitio web implica la aceptación plena de las
+          condiciones establecidas en el presente aviso legal.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Propiedad intelectual e industrial</h2>
+        <p>
+          Todos los contenidos del sitio web (textos, imágenes, diseño, logotipo, código fuente, etc.)
+          son propiedad de DINAMIZA-T o de sus respectivos titulares, y están protegidos por la legislación
+          española e internacional sobre propiedad intelectual e industrial.
+        </p>
+        <p>
+          Queda expresamente prohibida la reproducción, distribución, comunicación pública o transformación
+          de cualquier contenido de este sitio web sin autorización expresa de DINAMIZA-T.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Responsabilidad</h2>
+        <p>
+          DINAMIZA-T no se responsabiliza de los daños y perjuicios que puedan derivarse del uso de
+          la información contenida en este sitio web. El usuario es responsable del uso que haga de
+          los contenidos y servicios ofrecidos.
+        </p>
+        <p>
+          DINAMIZA-T no garantiza la ausencia de virus u otros elementos informáticos dañinos en
+          los contenidos de terceros accesibles a través de enlaces desde este sitio web.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Uso del sitio web</h2>
+        <p>El usuario se compromete a:</p>
+        <ul>
+          <li>Hacer un uso lícito del sitio web y sus servicios.</li>
+          <li>No reproducir, copiar ni distribuir contenidos sin autorización.</li>
+          <li>No introducir, almacenar o difundir contenidos ilícitos, dañinos o lesivos.</li>
+          <li>No suplantar la identidad de otros usuarios o del titular del sitio.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Legislación aplicable y jurisdicción</h2>
+        <p>
+          Las presentes condiciones se rigen por la legislación española. Para la resolución de cualquier
+          controversia derivada del acceso o uso de este sitio web, las partes se someten a los Juzgados
+          y Tribunales de Ciudad Real, renunciando a cualquier otro fuero que pudiera corresponderles.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Modificaciones</h2>
+        <p>
+          DINAMIZA-T se reserva el derecho de modificar en cualquier momento el presente aviso legal,
+          las condiciones de uso y la política de privacidad. Los cambios entrarán en vigor desde su
+          publicación en el sitio web.
+        </p>
+      </section>
+
+      <section>
+        <h2>8. Contacto</h2>
+        <p>
+          Para cualquier consulta relacionada con este aviso legal, puedes contactarnos a través del
+          formulario de nuestra web o por Instagram: @dinamiza_t.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .legal-header {
+    background: linear-gradient(135deg, #7B2D8E, #E91E8C);
+    padding: 6rem 1.25rem 3rem;
+    color: white;
+  }
+
+  .legal-back {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.875rem;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s;
+  }
+
+  .legal-back:hover {
+    color: var(--color-accent);
+  }
+
+  .legal-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin: 0 0 0.5rem;
+  }
+
+  .legal-subtitle {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .legal-main {
+    padding: 4rem 1.25rem;
+    background: var(--color-bg-light);
+  }
+
+  .legal-content {
+    max-width: 800px;
+  }
+
+  .legal-content section {
+    margin-bottom: 2.5rem;
+  }
+
+  .legal-content h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    margin: 0 0 0.875rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid rgba(123,45,142,0.1);
+  }
+
+  .legal-content p, .legal-content li {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    font-size: 0.9375rem;
+  }
+
+  .legal-content ul {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .legal-content ul li {
+    margin-bottom: 0.4rem;
+  }
+
+  .legal-content a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .legal-content strong {
+    color: var(--color-text-dark);
+  }
+</style>

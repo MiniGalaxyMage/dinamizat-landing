@@ -1,0 +1,208 @@
+---
+---
+<section class="hero confetti-bg" id="inicio">
+  <div class="hero-decorations" aria-hidden="true">
+    <span class="deco deco-1 float-1">🎈</span>
+    <span class="deco deco-2 float-2">🎊</span>
+    <span class="deco deco-3 float-3">⭐</span>
+    <span class="deco deco-4 float-1">🎉</span>
+    <span class="deco deco-5 float-2">✨</span>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-badge reveal">
+      <span>✨ Puertollano & Ciudad Real ✨</span>
+    </div>
+
+    <h1 class="hero-title reveal">
+      Hacemos de tu evento<br />
+      <span class="hero-title-highlight">algo inolvidable</span>
+      <span class="hero-emoji">🎉</span>
+    </h1>
+
+    <p class="hero-subtitle reveal">
+      Decoración, animación y diversión personalizada<br class="hero-br" />
+      en Puertollano y Ciudad Real
+    </p>
+
+    <div class="hero-ctas reveal">
+      <a href="#contacto" class="btn-gold hero-cta-primary">Pide Presupuesto</a>
+      <a href="#servicios" class="btn-outline">Ver Servicios</a>
+    </div>
+
+    <div class="hero-stats reveal">
+      <div class="stat">
+        <span class="stat-number">+1.170</span>
+        <span class="stat-label">Seguidores IG</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">Personalizado</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat">
+        <span class="stat-number">5★</span>
+        <span class="stat-label">Valoración</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#FFF8FC"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #7B2D8E 0%, #C0207A 50%, #E91E8C 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 7rem 1.25rem 5rem;
+    text-align: center;
+  }
+
+  .hero-decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .deco {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.35;
+  }
+
+  .deco-1 { top: 15%; left: 5%; font-size: 2.5rem; }
+  .deco-2 { top: 25%; right: 8%; font-size: 2rem; }
+  .deco-3 { top: 60%; left: 3%; font-size: 1.5rem; }
+  .deco-4 { bottom: 20%; right: 5%; font-size: 2rem; }
+  .deco-5 { top: 40%; right: 15%; font-size: 1.25rem; }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,215,0,0.4);
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.4rem 1.25rem;
+    border-radius: 9999px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-weight: 800;
+    color: white;
+    line-height: 1.15;
+    margin: 0 0 1.25rem;
+  }
+
+  .hero-title-highlight {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-emoji {
+    display: inline-block;
+    -webkit-text-fill-color: initial;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: rgba(255,255,255,0.9);
+    line-height: 1.6;
+    margin: 0 0 2.5rem;
+  }
+
+  .hero-br {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .hero-br {
+      display: block;
+    }
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta-primary {
+    font-size: 1.05rem;
+    padding: 1rem 2.25rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .stat-number {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--color-accent);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 2.5rem;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .hero-wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 60px;
+    z-index: 1;
+  }
+
+  .hero-wave svg {
+    width: 100%;
+    height: 100%;
+  }
+</style>
